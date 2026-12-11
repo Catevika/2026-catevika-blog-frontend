@@ -116,7 +116,7 @@ export interface PostFormProps {
   onContentChange?: (content: string) => void;
   onReset: () => void;
   onCancel: () => void;
-  onSubmit: (e: React.SyntheticEvent<HTMLFormElement, Event>) => Promise<void>;
+  onSubmit: (e: React.SyntheticEvent<HTMLFormElement, Event>) => void;
   backendSuggestion?: string | null;
 }
 

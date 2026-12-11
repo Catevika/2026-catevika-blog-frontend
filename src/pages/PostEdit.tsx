@@ -124,8 +124,7 @@ const PostEdit = () => {
   }, [user]);
 
   // update payload + correct navigation
-  const handleSubmit = async (e: React.SyntheticEvent<HTMLFormElement>) => {
-    e.preventDefault();
+  const submitDraft = async () => {
     setSaveError(null);
 
     if (!draft) {
@@ -176,12 +175,17 @@ const PostEdit = () => {
       setDraft(savedPost);
       resetSlugState();
 
-      navigate(`/posts/${savedPost.id}`);
+      void navigate(`/posts/${savedPost.id}`);
     } catch (err) {
       setSaveError(err instanceof Error ? err.message : "Failed to save post.");
     } finally {
       setIsSaving(false);
     }
+  };
+
+  const handleSubmit = (event: React.SyntheticEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    void submitDraft();
   };
 
   // Loading state
@@ -247,7 +251,9 @@ const PostEdit = () => {
           onToggleLocked={toggleSlugLocked}
           onSubmit={handleSubmit}
           onReset={resetDraft}
-          onCancel={() => navigate(-1)}
+          onCancel={() => {
+            void navigate(-1);
+          }}
           onContentChange={(value) =>
             updateDraft(() => ({ content: value ?? "" }))
           }

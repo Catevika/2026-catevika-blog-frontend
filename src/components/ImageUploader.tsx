@@ -25,7 +25,7 @@ const ImageUploader: React.FC<ImageUploaderProps> = ({
   const validateFile = useCallback(
     (file: File): string | null => {
       const mime = (file.type || "").toLowerCase();
-      const extension = (file.name.split(".").pop() || "").toLowerCase();
+      const extension = (file.name.split(".").pop() ?? "").toLowerCase();
       const mimeFromExtension: Record<string, string> = {
         jpg: "image/jpeg",
         jpeg: "image/jpeg",
@@ -158,7 +158,7 @@ const ImageUploader: React.FC<ImageUploaderProps> = ({
       const resp = await uploaderApi.uploadImage(selectedFile);
 
       const rawData = resp?.data as Record<string, unknown> | undefined;
-      const finalUrl = (rawData?.secure_url || rawData?.url) as
+      const finalUrl = (rawData?.secure_url ?? rawData?.url) as
         string | undefined;
 
       if (resp && resp.success && finalUrl) {

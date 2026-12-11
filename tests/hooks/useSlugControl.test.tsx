@@ -12,7 +12,7 @@ function createMockPost(
     id: "1",
     title,
     content: "",
-    slug: slug || title.toLowerCase().replace(/\s+/g, "-"),
+    slug: slug ?? title.toLowerCase().replace(/\s+/g, "-"),
     status: "draft",
     author: {
       id: "user-1",

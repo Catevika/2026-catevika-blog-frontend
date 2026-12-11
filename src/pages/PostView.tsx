@@ -17,20 +17,9 @@ import PostContent from "../components/PostContent";
 
 const PostView = () => {
   const params = useParams();
-  const { postId } = params;
+  const postId = params.postId ?? "";
 
   const { user, isAuthenticated } = useAuthStore();
-
-  if (!postId) {
-    return (
-      <section className="section">
-        <p className="mb-4">Invalid post ID.</p>
-        <div className="flex flex-wrap justify-center gap-0 md:flex-nowrap md:justify-start md:gap-2">
-          <CustomPublishedButton />
-        </div>
-      </section>
-    );
-  }
 
   const {
     data: post,
@@ -43,6 +32,17 @@ const PostView = () => {
   useLayoutEffect(() => {
     window.scrollTo(0, 0);
   }, [postId]);
+
+  if (!postId) {
+    return (
+      <section className="section">
+        <p className="mb-4">Invalid post ID.</p>
+        <div className="flex flex-wrap justify-center gap-0 md:flex-nowrap md:justify-start md:gap-2">
+          <CustomPublishedButton />
+        </div>
+      </section>
+    );
+  }
 
   if (isLoading) {
     return (
